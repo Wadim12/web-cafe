@@ -1,0 +1,12 @@
+services:
+  vitrina:
+    build: ./vitrina
+    restart: unless-stopped
+    ports:
+      - "${BIND_IP:-0.0.0.0}:${PORT1:-5050}:8000"
+
+  kalkulyator:
+    build: ./kalkulyator
+    restart: unless-stopped
+    ports:
+      - "${BIND_IP:-0.0.0.0}:${PORT2:-8050}:8000"
